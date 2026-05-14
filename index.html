@@ -4,47 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Caça ao Lar 🏠</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #ffffff;
-    --bg2: #f5f5f3;
-    --bg3: #eeede9;
-    --text: #1a1a18;
-    --text2: #6b6b68;
-    --text3: #9e9d99;
-    --border: rgba(0,0,0,0.1);
-    --border2: rgba(0,0,0,0.18);
-    --radius: 10px;
-    --radius-lg: 14px;
+    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #eeede9;
+    --text: #1a1a18; --text2: #6b6b68; --text3: #9e9d99;
+    --border: rgba(0,0,0,0.1); --border2: rgba(0,0,0,0.18);
+    --radius: 10px; --radius-lg: 14px;
     --shadow: 0 1px 3px rgba(0,0,0,0.08);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1c1c1a;
-      --bg2: #252523;
-      --bg3: #2e2e2b;
-      --text: #f0efe9;
-      --text2: #a09f9a;
-      --text3: #6b6a66;
-      --border: rgba(255,255,255,0.08);
-      --border2: rgba(255,255,255,0.15);
+      --bg: #1c1c1a; --bg2: #252523; --bg3: #2e2e2b;
+      --text: #f0efe9; --text2: #a09f9a; --text3: #6b6a66;
+      --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
     }
   }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 
-  /* header */
   .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px; }
   .header-left h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; }
   .header-left p { font-size: 13px; color: var(--text2); margin-top: 2px; }
   .sync { font-size: 11px; color: var(--text3); display: flex; align-items: center; gap: 5px; }
   .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; }
   .sync-dot.saving { background: #EF9F27; }
-  .sync-dot.error { background: #E24B4A; }
+  .sync-dot.error  { background: #E24B4A; }
 
-  /* buttons */
   .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--border2); background: transparent; color: var(--text); font-size: 13px; cursor: pointer; transition: background 0.15s; font-family: inherit; }
   .btn:hover { background: var(--bg2); }
   .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -53,23 +39,20 @@
   .btn-danger:hover { background: #FCEBEB; }
   .btn-sm { padding: 5px 11px; font-size: 12px; }
 
-  /* stats */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1.25rem; }
   .stat { background: var(--bg2); border-radius: var(--radius); padding: 10px 14px; }
   .stat-label { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px; }
   .stat-val { font-size: 22px; font-weight: 600; }
 
-  /* controls */
   .controls { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
   .filters { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
   .filter-btn { font-size: 12px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); background: transparent; cursor: pointer; color: var(--text2); transition: all 0.15s; font-family: inherit; white-space: nowrap; }
   .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .sort-wrap { display: flex; align-items: center; gap: 5px; }
   .sort-select { font-size: 12px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 20px; cursor: pointer; background: var(--bg); color: var(--text2); font-family: inherit; }
 
-  /* cards */
   .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 10px; transition: border-color 0.15s, box-shadow 0.15s; }
   .card:hover { border-color: var(--border2); box-shadow: var(--shadow); }
+  .card.visited { border-left: 3px solid #1D9E75; }
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
   .card-title { font-size: 14px; font-weight: 600; line-height: 1.4; }
   .card-hood { font-size: 12px; color: var(--text2); margin-top: 2px; }
@@ -78,7 +61,6 @@
   .card-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .prio-select { font-size: 12px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; font-family: inherit; }
 
-  /* tags */
   .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
   .tag { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
   .tag-price { background: #EAF3DE; color: #3B6D11; }
@@ -90,27 +72,30 @@
   .tag-A  { background: #5DCAA5; color: #04342C; }
   .tag-B  { background: #B5D4F4; color: #0C447C; }
   .tag-C  { background: #D3D1C7; color: #444441; }
+  .tag-visited     { background: #E1F5EE; color: #0F6E56; }
+  .tag-not-visited { background: var(--bg2); color: var(--text3); }
 
-  /* pros cons */
   .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
   .pro, .con { font-size: 12px; padding: 7px 9px; border-radius: var(--radius); line-height: 1.5; }
   .pro { background: #EAF3DE; color: #3B6D11; }
   .con { background: #FCEBEB; color: #A32D2D; }
   .pc-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; opacity: 0.65; }
 
-  .card-notes { font-size: 12px; color: var(--text2); font-style: italic; margin-bottom: 10px; line-height: 1.5; }
+  .obs-block { background: var(--bg2); border-radius: var(--radius); padding: 8px 11px; margin-bottom: 10px; font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .obs-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text3); margin-bottom: 4px; }
 
-  /* photos */
   .photos { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .photo-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; transition: opacity 0.15s; }
   .photo-thumb:hover { opacity: 0.85; }
 
-  .card-actions { display: flex; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+  .card-actions { display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; align-items: center; }
+  .ml-auto { margin-left: auto; }
+  .visited-toggle { font-size: 12px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); background: transparent; cursor: pointer; font-family: inherit; color: var(--text2); transition: all 0.15s; white-space: nowrap; }
+  .visited-toggle:hover { background: var(--bg2); }
+  .visited-toggle.is-visited { border-color: #1D9E75; color: #0F6E56; background: #E1F5EE; }
 
-  /* group header */
   .group-hdr { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text3); padding: 4px 2px; margin: 14px 0 8px; border-bottom: 1px solid var(--border); }
 
-  /* modal */
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1rem; }
   .modal { background: var(--bg); border-radius: var(--radius-lg); padding: 1.5rem; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; border: 1px solid var(--border2); }
   .modal-title { font-size: 16px; font-weight: 600; margin-bottom: 1.25rem; }
@@ -123,12 +108,13 @@
   .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 
-  /* lightbox */
+  .check-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg2); border-radius: var(--radius); cursor: pointer; user-select: none; }
+  .check-row input[type=checkbox] { width: 18px; height: 18px; cursor: pointer; accent-color: #1D9E75; flex-shrink: 0; }
+  .check-row span { font-size: 13px; color: var(--text); }
+
   .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 200; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .lightbox img { max-width: 92%; max-height: 92vh; border-radius: 10px; }
-
-  /* empty / loading */
-  .empty { text-align: center; padding: 3rem 1rem; color: var(--text2); font-size: 14px; }
+  .empty   { text-align: center; padding: 3rem 1rem; color: var(--text2); font-size: 14px; }
   .loading { text-align: center; padding: 2rem; color: var(--text3); }
 
   @media (max-width: 500px) {
@@ -140,7 +126,6 @@
 </head>
 <body>
 <div class="wrap">
-
   <div class="header">
     <div class="header-left">
       <h1>🏠 Caça ao Lar</h1>
@@ -161,15 +146,15 @@
       <button class="filter-btn" onclick="setFilter('A',this)">A</button>
       <button class="filter-btn" onclick="setFilter('B',this)">B</button>
       <button class="filter-btn" onclick="setFilter('C',this)">C</button>
+      <button class="filter-btn" onclick="setFilter('visitada',this)">✅ Visitadas</button>
+      <button class="filter-btn" onclick="setFilter('nao_visitada',this)">🕐 Não visitadas</button>
     </div>
-    <div class="sort-wrap">
-      <select class="sort-select" onchange="setSort(this.value)">
-        <option value="priority">↕ Prioridade</option>
-        <option value="neighborhood">↕ Bairro A–Z</option>
-        <option value="price_asc">↕ Menor valor</option>
-        <option value="price_desc">↕ Maior valor</option>
-      </select>
-    </div>
+    <select class="sort-select" onchange="setSort(this.value)">
+      <option value="priority">↕ Prioridade</option>
+      <option value="neighborhood">↕ Bairro A–Z</option>
+      <option value="price_asc">↕ Menor valor</option>
+      <option value="price_desc">↕ Maior valor</option>
+    </select>
   </div>
 
   <div id="list"><div class="loading">Carregando imóveis...</div></div>
@@ -230,7 +215,7 @@
       </div>
       <div class="form-group">
         <label class="form-label">Observações</label>
-        <textarea class="form-input" id="f-notes" placeholder="Notas gerais, dúvidas..."></textarea>
+        <textarea class="form-input" id="f-notes" placeholder="Impressões após a visita, dúvidas, detalhes importantes..."></textarea>
       </div>
       <div class="form-row">
         <div class="form-group">
@@ -243,6 +228,12 @@
             <option value="C">C</option>
           </select>
         </div>
+      </div>
+      <div class="form-group">
+        <label class="check-row">
+          <input type="checkbox" id="f-visited">
+          <span>✅ Já visitamos este imóvel</span>
+        </label>
       </div>
       <div class="form-group">
         <label class="form-label">Fotos (URLs, uma por linha)</label>
@@ -263,62 +254,62 @@
 </div>
 
 <script>
-const SUPABASE_URL = 'https://hfjdyilqaqsnbkyczbjp.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhmamR5aWxxYXFzbmJreWN6YmpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwNzYxMDYsImV4cCI6MjA5MzY1MjEwNn0.bcZU93A5sbXy09hTkt9Fb48cYpaRWSCOm9W3h65jSz4';
-
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// ── JSONBin config ──────────────────────────────────────────
+const BIN_ID    = '6a060d00adc21f119a9e4973';
+const MASTER_KEY = '$2a$10$jouE09DlUdIO5trYONhRT.RDfFlA2K3PwSZXvZEaEFJhbSOOOFqPG';
+const BIN_URL   = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const HEADERS   = { 'Content-Type': 'application/json', 'X-Master-Key': MASTER_KEY };
+// ────────────────────────────────────────────────────────────
 
 const INITIAL_DATA = [
-  {id:1,title:'Casa 2q Pinheiros',neighborhood:'Pinheiros',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-2-quartos-mobiliado-pinheiros-zona-oeste-sao-paulo-sp-80m2-id-2882655678/',price:5100,size:80,rooms:2,bathrooms:0,parking:0,pros:'2 quarteirões metro Vila Madalena',cons:'sem vaga',notes:'',priority:'A',photos:[]},
-  {id:2,title:'Casa 3q Butantã (perto da loja)',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-3-quartos-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-160m2-id-2868455200/',price:4660,size:160,rooms:3,bathrooms:0,parking:2,pros:'espaço e quintal, mobiliado',cons:'investimento para gatos',notes:'',priority:'A',photos:[]},
-  {id:3,title:'Sobrado 3q Vila Gomes',neighborhood:'Vila Gomes',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-3-quartos-vila-gomes-zona-oeste-sao-paulo-sp-140m2-id-2883289403/',price:4500,size:140,rooms:3,bathrooms:0,parking:2,pros:'churrasqueira, espaço aberto, cozinha grande',cons:'sem mobília',notes:'',priority:'A',photos:[]},
-  {id:4,title:'Sobrado 3q Vila Gomes #2',neighborhood:'Vila Gomes',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-3-quartos-vila-gomes-zona-oeste-sao-paulo-sp-150m2-id-2884036071/',price:4600,size:150,rooms:3,bathrooms:0,parking:2,pros:'churrasqueira',cons:'espaço sem sol, quartos pequenos',notes:'',priority:'B',photos:[]},
-  {id:5,title:'Sobrado 2q Butantã',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-2-quartos-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-100m2-id-2833851920/',price:3200,size:100,rooms:2,bathrooms:0,parking:1,pros:'churrasqueira, espaço aberto, barato',cons:'investimento gatos, quartos pequenos',notes:'',priority:'B',photos:[]},
-  {id:6,title:'Casa 3q Pinheiros (Largo da Batata)',neighborhood:'Pinheiros',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-3-quartos-pinheiros-zona-oeste-sao-paulo-sp-120m2-id-2872002351/',price:4422,size:120,rooms:3,bathrooms:0,parking:2,pros:'localização (largo da batata), já telada',cons:'talvez muito barulho dos bares, muita madeira',notes:'',priority:'B',photos:[]},
-  {id:7,title:'Sobrado 2q Butantã (FAVORITO)',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-2-quartos-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-160m2-id-2831359335/',price:4300,size:160,rooms:2,bathrooms:0,parking:2,pros:'quartos grandes, muito armário, banheiro grande, cozinha grande, tudo telado tirando varanda',cons:'',notes:'',priority:'A+',photos:[]},
-  {id:8,title:'Casa 3q Cerqueira César',neighborhood:'Cerqueira César',url:'https://www.quintoandar.com.br/imovel/895226457/alugar/casa-3-quartos-cerqueira-cesar-sao-paulo',price:6167,size:96,rooms:3,bathrooms:1,parking:0,pros:'espaços bons, mozão achou fofa, sem gasto tela',cons:'1 banheiro só, sem vaga',notes:'5º andar',priority:'A',photos:[]},
-  {id:9,title:'Casa 3q Butantã',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-3-quartos-mobiliado-butanta-zona-oeste-sao-paulo-sp-150m2-id-2866343005/',price:5600,size:150,rooms:3,bathrooms:0,parking:4,pros:'',cons:'fala Butantã mas não especifica a rua, ambientes pequenos',notes:'',priority:'B',photos:[]},
-  {id:10,title:'Casa 3q Conj. Residencial Butantã',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-3-quartos-com-fogao-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-120m2-id-2876024576/',price:5650,size:120,rooms:3,bathrooms:0,parking:2,pros:'bom espaço aberto',cons:'',notes:'',priority:'B',photos:[]},
-  {id:11,title:'Sobrado 4q Conj. Residencial Butantã',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-4-quartos-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-200m2-id-2850359836/',price:6000,size:200,rooms:4,bathrooms:0,parking:3,pros:'cozinha grande, muito armário',cons:'',notes:'',priority:'B',photos:[]},
-  {id:12,title:'Sobrado 3q Jardim Bonfiglioli',neighborhood:'Jardim Bonfiglioli',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-3-quartos-com-ar-condicionado-jardim-bonfiglioli-zona-oeste-sao-paulo-sp-275m2-id-2814281119/',price:7196,size:275,rooms:3,bathrooms:0,parking:4,pros:'muito espaçosa, cozinha boa e mobiliada, área aberta muito legal',cons:'aluguel caro, alto investimento telas',notes:'',priority:'C',photos:[]},
-  {id:13,title:'Sobrado 3q Jardim Bonfiglioli #2',neighborhood:'Jardim Bonfiglioli',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-3-quartos-jardim-bonfiglioli-zona-oeste-sao-paulo-sp-150m2-id-2867852017/',price:6500,size:150,rooms:3,bathrooms:0,parking:2,pros:'cômodos espaçosos, área aberta muito legal',cons:'custo telar',notes:'',priority:'B',photos:[]},
-  {id:14,title:'Casa 3q Jardim Rizzo',neighborhood:'Jardim Rizzo',url:'https://www.quintoandar.com.br/imovel/895413617/alugar/casa-3-quartos-jardim-rizzo-sao-paulo',price:5667,size:180,rooms:3,bathrooms:0,parking:2,pros:'',cons:'mais fundo do que larga',notes:'5º andar',priority:'C',photos:[]},
-  {id:15,title:'Casa 3q Perdizes',neighborhood:'Perdizes',url:'https://www.quintoandar.com.br/imovel/895383678/alugar/casa-3-quartos-perdizes-sao-paulo',price:6768,size:150,rooms:3,bathrooms:0,parking:1,pros:'churrasqueira, área aberta, perto metro Vila Madalena, quartos bem mobiliados',cons:'mais comprida do que larga',notes:'5º andar',priority:'B',photos:[]},
-  {id:16,title:'Casa cond. 3q Vila Guarani',neighborhood:'Vila Guarani',url:'https://www.quintoandar.com.br/imovel/895363901/alugar/casa-3-quartos-vila-guarani-zona-sul-sao-paulo',price:4625,size:96,rooms:3,bathrooms:0,parking:3,pros:'condomínio, prox metrô',cons:'complica rotina da loja',notes:'5º andar',priority:'C',photos:[]}
+  {id:1,title:'Casa 2q Pinheiros',neighborhood:'Pinheiros',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-2-quartos-mobiliado-pinheiros-zona-oeste-sao-paulo-sp-80m2-id-2882655678/',price:5100,size:80,rooms:2,bathrooms:0,parking:0,pros:'2 quarteirões metro Vila Madalena',cons:'sem vaga',notes:'',priority:'A',visited:false,photos:[]},
+  {id:2,title:'Casa 3q Butantã (perto da loja)',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-3-quartos-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-160m2-id-2868455200/',price:4660,size:160,rooms:3,bathrooms:0,parking:2,pros:'espaço e quintal, mobiliado',cons:'investimento para gatos',notes:'',priority:'A',visited:false,photos:[]},
+  {id:3,title:'Sobrado 3q Vila Gomes',neighborhood:'Vila Gomes',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-3-quartos-vila-gomes-zona-oeste-sao-paulo-sp-140m2-id-2883289403/',price:4500,size:140,rooms:3,bathrooms:0,parking:2,pros:'churrasqueira, espaço aberto, cozinha grande',cons:'sem mobília',notes:'',priority:'A',visited:false,photos:[]},
+  {id:4,title:'Sobrado 3q Vila Gomes #2',neighborhood:'Vila Gomes',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-3-quartos-vila-gomes-zona-oeste-sao-paulo-sp-150m2-id-2884036071/',price:4600,size:150,rooms:3,bathrooms:0,parking:2,pros:'churrasqueira',cons:'espaço sem sol, quartos pequenos',notes:'',priority:'B',visited:false,photos:[]},
+  {id:5,title:'Sobrado 2q Butantã',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-2-quartos-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-100m2-id-2833851920/',price:3200,size:100,rooms:2,bathrooms:0,parking:1,pros:'churrasqueira, espaço aberto, barato',cons:'investimento gatos, quartos pequenos',notes:'',priority:'B',visited:false,photos:[]},
+  {id:6,title:'Casa 3q Pinheiros (Largo da Batata)',neighborhood:'Pinheiros',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-3-quartos-pinheiros-zona-oeste-sao-paulo-sp-120m2-id-2872002351/',price:4422,size:120,rooms:3,bathrooms:0,parking:2,pros:'localização (largo da batata), já telada',cons:'talvez muito barulho dos bares, muita madeira',notes:'',priority:'B',visited:false,photos:[]},
+  {id:7,title:'Sobrado 2q Butantã (FAVORITO)',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-2-quartos-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-160m2-id-2831359335/',price:4300,size:160,rooms:2,bathrooms:0,parking:2,pros:'quartos grandes, muito armário, banheiro grande, cozinha grande, tudo telado tirando varanda',cons:'',notes:'',priority:'A+',visited:false,photos:[]},
+  {id:8,title:'Casa 3q Cerqueira César',neighborhood:'Cerqueira César',url:'https://www.quintoandar.com.br/imovel/895226457/alugar/casa-3-quartos-cerqueira-cesar-sao-paulo',price:6167,size:96,rooms:3,bathrooms:1,parking:0,pros:'espaços bons, mozão achou fofa, sem gasto tela',cons:'1 banheiro só, sem vaga',notes:'',priority:'A',visited:false,photos:[]},
+  {id:9,title:'Casa 3q Butantã',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-3-quartos-mobiliado-butanta-zona-oeste-sao-paulo-sp-150m2-id-2866343005/',price:5600,size:150,rooms:3,bathrooms:0,parking:4,pros:'',cons:'fala Butantã mas não especifica a rua, ambientes pequenos',notes:'',priority:'B',visited:false,photos:[]},
+  {id:10,title:'Casa 3q Conj. Residencial Butantã',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-casa-3-quartos-com-fogao-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-120m2-id-2876024576/',price:5650,size:120,rooms:3,bathrooms:0,parking:2,pros:'bom espaço aberto',cons:'',notes:'',priority:'B',visited:false,photos:[]},
+  {id:11,title:'Sobrado 4q Conj. Residencial Butantã',neighborhood:'Butantã',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-4-quartos-conjunto-residencial-butanta-zona-oeste-sao-paulo-sp-200m2-id-2850359836/',price:6000,size:200,rooms:4,bathrooms:0,parking:3,pros:'cozinha grande, muito armário',cons:'',notes:'',priority:'B',visited:false,photos:[]},
+  {id:12,title:'Sobrado 3q Jardim Bonfiglioli',neighborhood:'Jardim Bonfiglioli',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-3-quartos-com-ar-condicionado-jardim-bonfiglioli-zona-oeste-sao-paulo-sp-275m2-id-2814281119/',price:7196,size:275,rooms:3,bathrooms:0,parking:4,pros:'muito espaçosa, cozinha boa e mobiliada, área aberta muito legal',cons:'aluguel caro, alto investimento telas',notes:'',priority:'C',visited:false,photos:[]},
+  {id:13,title:'Sobrado 3q Jardim Bonfiglioli #2',neighborhood:'Jardim Bonfiglioli',url:'https://www.zapimoveis.com.br/imovel/aluguel-sobrados-3-quartos-jardim-bonfiglioli-zona-oeste-sao-paulo-sp-150m2-id-2867852017/',price:6500,size:150,rooms:3,bathrooms:0,parking:2,pros:'cômodos espaçosos, área aberta muito legal',cons:'custo telar',notes:'',priority:'B',visited:false,photos:[]},
+  {id:14,title:'Casa 3q Jardim Rizzo',neighborhood:'Jardim Rizzo',url:'https://www.quintoandar.com.br/imovel/895413617/alugar/casa-3-quartos-jardim-rizzo-sao-paulo',price:5667,size:180,rooms:3,bathrooms:0,parking:2,pros:'',cons:'mais fundo do que larga',notes:'',priority:'C',visited:false,photos:[]},
+  {id:15,title:'Casa 3q Perdizes',neighborhood:'Perdizes',url:'https://www.quintoandar.com.br/imovel/895383678/alugar/casa-3-quartos-perdizes-sao-paulo',price:6768,size:150,rooms:3,bathrooms:0,parking:1,pros:'churrasqueira, área aberta, perto metro Vila Madalena, quartos bem mobiliados',cons:'mais comprida do que larga',notes:'',priority:'B',visited:false,photos:[]},
+  {id:16,title:'Casa cond. 3q Vila Guarani',neighborhood:'Vila Guarani',url:'https://www.quintoandar.com.br/imovel/895363901/alugar/casa-3-quartos-vila-guarani-zona-sul-sao-paulo',price:4625,size:96,rooms:3,bathrooms:0,parking:3,pros:'condomínio, prox metrô',cons:'complica rotina da loja',notes:'',priority:'C',visited:false,photos:[]}
 ];
 
-let props = [];
-let editingId = null;
-let currentFilter = 'todos';
-let currentSort = 'priority';
-let rowId = null;
+let props = [], editingId = null, currentFilter = 'todos', currentSort = 'priority';
+let lastSavedJSON = null;
 const PRIO_ORDER = {'A+':0,'A':1,'B':2,'C':3,'':4};
 
 function setSyncStatus(state, msg) {
-  const dot = document.getElementById('sync-dot');
-  const txt = document.getElementById('sync-status');
-  dot.className = 'sync-dot' + (state === 'saving' ? ' saving' : state === 'error' ? ' error' : '');
-  txt.textContent = msg;
+  document.getElementById('sync-dot').className = 'sync-dot'+(state==='saving'?' saving':state==='error'?' error':'');
+  document.getElementById('sync-status').textContent = msg;
 }
 
 async function loadData() {
   setSyncStatus('', 'carregando...');
   try {
-    const { data, error } = await sb.from('imoveis').select('*').limit(1).single();
-    if (error || !data) {
-      // table empty — seed with initial data
-      const { data: inserted, error: err2 } = await sb.from('imoveis').insert({ data: INITIAL_DATA }).select().single();
-      if (err2) throw err2;
-      props = INITIAL_DATA;
-      rowId = inserted.id;
+    const res = await fetch(BIN_URL + '/latest', { headers: { 'X-Master-Key': MASTER_KEY } });
+    const json = await res.json();
+    let data = json.record;
+    // handle both formats: array or {imoveis:[]}
+    if (Array.isArray(data)) {
+      props = data.length ? data : INITIAL_DATA;
+    } else if (data && Array.isArray(data.imoveis)) {
+      props = data.imoveis.length ? data.imoveis : INITIAL_DATA;
     } else {
-      rowId = data.id;
-      props = data.data || [];
+      props = INITIAL_DATA;
     }
+    props = props.map(p => ({ visited: false, notes: '', ...p }));
+    // if empty bin, seed with initial data
+    if (!props.length || props === INITIAL_DATA) await saveData();
+    lastSavedJSON = JSON.stringify(props);
     setSyncStatus('ok', 'sincronizado');
   } catch(e) {
     setSyncStatus('error', 'erro ao carregar');
-    console.error(e);
     props = INITIAL_DATA;
   }
   render();
@@ -327,60 +318,62 @@ async function loadData() {
 async function saveData() {
   setSyncStatus('saving', 'salvando...');
   try {
-    if (rowId) {
-      await sb.from('imoveis').update({ data: props, updated_at: new Date().toISOString() }).eq('id', rowId);
-    } else {
-      const { data } = await sb.from('imoveis').insert({ data: props }).select().single();
-      rowId = data.id;
-    }
+    await fetch(BIN_URL, {
+      method: 'PUT',
+      headers: HEADERS,
+      body: JSON.stringify(props)
+    });
+    lastSavedJSON = JSON.stringify(props);
     setSyncStatus('ok', 'sincronizado ✓');
     setTimeout(() => setSyncStatus('ok', 'sincronizado'), 2000);
   } catch(e) {
     setSyncStatus('error', 'erro ao salvar');
-    console.error(e);
   }
 }
 
-// poll for remote changes every 10s
+// poll for remote changes every 12s
 setInterval(async () => {
-  if (!rowId) return;
   try {
-    const { data } = await sb.from('imoveis').select('data, updated_at').eq('id', rowId).single();
-    if (data && JSON.stringify(data.data) !== JSON.stringify(props)) {
-      props = data.data;
+    const res = await fetch(BIN_URL + '/latest', { headers: { 'X-Master-Key': MASTER_KEY } });
+    const json = await res.json();
+    let remote = json.record;
+    if (!Array.isArray(remote)) remote = remote?.imoveis || [];
+    const remoteJSON = JSON.stringify(remote);
+    if (remoteJSON !== lastSavedJSON && remote.length > 0) {
+      props = remote.map(p => ({ visited: false, notes: '', ...p }));
+      lastSavedJSON = remoteJSON;
       render();
       setSyncStatus('ok', 'atualizado ✓');
       setTimeout(() => setSyncStatus('ok', 'sincronizado'), 2000);
     }
   } catch(e) {}
-}, 10000);
+}, 12000);
 
 function filtered() {
-  if (currentFilter === 'todos') return props;
+  if (currentFilter === 'todos')        return props;
+  if (currentFilter === 'visitada')     return props.filter(p => p.visited);
+  if (currentFilter === 'nao_visitada') return props.filter(p => !p.visited);
   return props.filter(p => p.priority === currentFilter);
 }
 
 function sorted(list) {
   const c = [...list];
-  if (currentSort === 'priority')      return c.sort((a,b) => (PRIO_ORDER[a.priority||'']??4)-(PRIO_ORDER[b.priority||'']??4));
-  if (currentSort === 'neighborhood')  return c.sort((a,b) => (a.neighborhood||'').localeCompare(b.neighborhood||'','pt-BR'));
-  if (currentSort === 'price_asc')     return c.sort((a,b) => (a.price||0)-(b.price||0));
-  if (currentSort === 'price_desc')    return c.sort((a,b) => (b.price||0)-(a.price||0));
+  if (currentSort === 'priority')     return c.sort((a,b)=>(PRIO_ORDER[a.priority||'']??4)-(PRIO_ORDER[b.priority||'']??4));
+  if (currentSort === 'neighborhood') return c.sort((a,b)=>(a.neighborhood||'').localeCompare(b.neighborhood||'','pt-BR'));
+  if (currentSort === 'price_asc')    return c.sort((a,b)=>(a.price||0)-(b.price||0));
+  if (currentSort === 'price_desc')   return c.sort((a,b)=>(b.price||0)-(a.price||0));
   return c;
 }
 
 function groupLabel(p) {
   if (currentSort === 'priority')     return p.priority || 'sem prioridade';
   if (currentSort === 'neighborhood') return p.neighborhood || 'bairro não informado';
-  const v = p.price || 0;
-  if (currentSort === 'price_asc' || currentSort === 'price_desc') {
-    if (v < 4000) return 'até R$ 4.000';
-    if (v < 5000) return 'R$ 4.000 – 5.000';
-    if (v < 6000) return 'R$ 5.000 – 6.000';
-    if (v < 7000) return 'R$ 6.000 – 7.000';
-    return 'acima de R$ 7.000';
-  }
-  return '';
+  const v = p.price||0;
+  if (v < 4000) return 'até R$ 4.000';
+  if (v < 5000) return 'R$ 4.000 – 5.000';
+  if (v < 6000) return 'R$ 5.000 – 6.000';
+  if (v < 7000) return 'R$ 6.000 – 7.000';
+  return 'acima de R$ 7.000';
 }
 
 function prioTag(p) {
@@ -390,14 +383,14 @@ function prioTag(p) {
 }
 
 function renderStats() {
-  const total = props.length;
-  const shown = sorted(filtered()).length;
-  const prices = props.map(p=>p.price).filter(Boolean);
-  const avg = prices.length ? Math.round(prices.reduce((a,b)=>a+b,0)/prices.length) : 0;
-  const topA = props.filter(p=>p.priority==='A+'||p.priority==='A').length;
+  const total   = props.length;
+  const shown   = sorted(filtered()).length;
+  const prices  = props.map(p=>p.price).filter(Boolean);
+  const avg     = prices.length ? Math.round(prices.reduce((a,b)=>a+b,0)/prices.length) : 0;
+  const visited = props.filter(p=>p.visited).length;
   document.getElementById('stats').innerHTML = `
     <div class="stat"><div class="stat-label">Total</div><div class="stat-val">${total}</div></div>
-    <div class="stat"><div class="stat-label">Prio A/A+</div><div class="stat-val">${topA}</div></div>
+    <div class="stat"><div class="stat-label">Visitadas</div><div class="stat-val">${visited}</div></div>
     <div class="stat"><div class="stat-label">Média R$</div><div class="stat-val">${avg ? avg.toLocaleString('pt-BR') : '—'}</div></div>
     <div class="stat"><div class="stat-label">Exibindo</div><div class="stat-val">${shown}</div></div>
   `;
@@ -406,11 +399,10 @@ function renderStats() {
 function render() {
   renderStats();
   const items = sorted(filtered());
-  const list = document.getElementById('list');
+  const list  = document.getElementById('list');
   if (!items.length) { list.innerHTML = '<div class="empty">Nenhum imóvel aqui ainda.</div>'; return; }
 
-  let html = '';
-  let lastGroup = null;
+  let html = '', lastGroup = null;
   items.forEach(p => {
     const g = groupLabel(p);
     if (g !== lastGroup) { html += `<div class="group-hdr">${g}</div>`; lastGroup = g; }
@@ -418,40 +410,44 @@ function render() {
       `<img class="photo-thumb" src="${u}" onclick="openLightbox('${u}')" onerror="this.style.display='none'" alt="">`
     ).join('');
     html += `
-    <div class="card">
+    <div class="card${p.visited?' visited':''}">
       <div class="card-top">
         <div>
           <div class="card-title">${p.title||'Sem título'}</div>
-          ${p.neighborhood ? `<div class="card-hood">📍 ${p.neighborhood}</div>` : ''}
-          ${p.url ? `<a class="card-link" href="${p.url}" target="_blank" rel="noopener">Ver anúncio ↗</a>` : ''}
+          ${p.neighborhood?`<div class="card-hood">📍 ${p.neighborhood}</div>`:''}
+          ${p.url?`<a class="card-link" href="${p.url}" target="_blank" rel="noopener">Ver anúncio ↗</a>`:''}
         </div>
         <div class="card-right">
           <select class="prio-select" onchange="changePriority(${p.id},this.value)">
             <option value="" ${!p.priority?'selected':''}>—</option>
             <option value="A+" ${p.priority==='A+'?'selected':''}>A+</option>
-            <option value="A" ${p.priority==='A'?'selected':''}>A</option>
-            <option value="B" ${p.priority==='B'?'selected':''}>B</option>
-            <option value="C" ${p.priority==='C'?'selected':''}>C</option>
+            <option value="A"  ${p.priority==='A' ?'selected':''}>A</option>
+            <option value="B"  ${p.priority==='B' ?'selected':''}>B</option>
+            <option value="C"  ${p.priority==='C' ?'selected':''}>C</option>
           </select>
           ${prioTag(p.priority)}
         </div>
       </div>
       <div class="tags">
-        ${p.price  ? `<span class="tag tag-price">R$ ${p.price.toLocaleString('pt-BR')}/mês</span>` : ''}
-        ${p.size   ? `<span class="tag tag-size">${p.size} m²</span>` : ''}
-        ${p.rooms  ? `<span class="tag tag-rooms">${p.rooms} quartos</span>` : ''}
-        ${p.bathrooms ? `<span class="tag tag-bath">${p.bathrooms} banheiro${p.bathrooms!=1?'s':''}</span>` : ''}
-        ${p.parking > 0 ? `<span class="tag tag-park">${p.parking} vaga${p.parking!=1?'s':''}</span>` : ''}
+        ${p.price    ?`<span class="tag tag-price">R$ ${p.price.toLocaleString('pt-BR')}/mês</span>`:''}
+        ${p.size     ?`<span class="tag tag-size">${p.size} m²</span>`:''}
+        ${p.rooms    ?`<span class="tag tag-rooms">${p.rooms} quartos</span>`:''}
+        ${p.bathrooms?`<span class="tag tag-bath">${p.bathrooms} banheiro${p.bathrooms!=1?'s':''}</span>`:''}
+        ${p.parking>0?`<span class="tag tag-park">${p.parking} vaga${p.parking!=1?'s':''}</span>`:''}
+        <span class="tag ${p.visited?'tag-visited':'tag-not-visited'}">${p.visited?'✅ Visitada':'🕐 Não visitada'}</span>
       </div>
-      ${(p.pros||p.cons) ? `<div class="pros-cons">
+      ${(p.pros||p.cons)?`<div class="pros-cons">
         <div class="pro"><div class="pc-label">+ positivos</div>${p.pros||'—'}</div>
         <div class="con"><div class="pc-label">− negativos</div>${p.cons||'—'}</div>
-      </div>` : ''}
-      ${p.notes ? `<div class="card-notes">${p.notes}</div>` : ''}
-      ${photos ? `<div class="photos">${photos}</div>` : ''}
+      </div>`:''}
+      ${p.notes?`<div class="obs-block"><div class="obs-label">📝 Observações</div>${p.notes}</div>`:''}
+      ${photos?`<div class="photos">${photos}</div>`:''}
       <div class="card-actions">
         <button class="btn btn-sm" onclick="openEdit(${p.id})">✏️ Editar</button>
         <button class="btn btn-sm btn-danger" onclick="deleteProperty(${p.id})">🗑 Remover</button>
+        <button class="visited-toggle ml-auto${p.visited?' is-visited':''}" onclick="toggleVisited(${p.id})">
+          ${p.visited?'✅ Visitada — desmarcar':'🕐 Marcar como visitada'}
+        </button>
       </div>
     </div>`;
   });
@@ -464,11 +460,7 @@ function setFilter(f, btn) {
   btn.classList.add('active');
   render();
 }
-
-function setSort(val) {
-  currentSort = val;
-  render();
-}
+function setSort(val) { currentSort = val; render(); }
 
 const FIELDS = ['title','neighborhood','url','price','size','rooms','bathrooms','parking','pros','cons','notes','photos'];
 
@@ -477,6 +469,7 @@ function openAdd() {
   document.getElementById('modal-title').textContent = 'Novo imóvel';
   FIELDS.forEach(f => document.getElementById('f-'+f).value = '');
   document.getElementById('f-priority').value = '';
+  document.getElementById('f-visited').checked = false;
   document.getElementById('modal').style.display = 'block';
 }
 
@@ -484,26 +477,25 @@ function openEdit(id) {
   editingId = id;
   const p = props.find(x => x.id === id);
   if (!p) return;
-  document.getElementById('modal-title').textContent = 'Editar imóvel';
-  document.getElementById('f-title').value        = p.title || '';
-  document.getElementById('f-neighborhood').value = p.neighborhood || '';
-  document.getElementById('f-url').value          = p.url || '';
-  document.getElementById('f-price').value        = p.price || '';
-  document.getElementById('f-size').value         = p.size || '';
-  document.getElementById('f-rooms').value        = p.rooms || '';
-  document.getElementById('f-bathrooms').value    = p.bathrooms || '';
-  document.getElementById('f-parking').value      = p.parking !== undefined ? p.parking : '';
-  document.getElementById('f-pros').value         = p.pros || '';
-  document.getElementById('f-cons').value         = p.cons || '';
-  document.getElementById('f-notes').value        = p.notes || '';
-  document.getElementById('f-priority').value     = p.priority || '';
-  document.getElementById('f-photos').value       = (p.photos||[]).join('\n');
-  document.getElementById('modal').style.display  = 'block';
+  document.getElementById('modal-title').textContent   = 'Editar imóvel';
+  document.getElementById('f-title').value             = p.title||'';
+  document.getElementById('f-neighborhood').value      = p.neighborhood||'';
+  document.getElementById('f-url').value               = p.url||'';
+  document.getElementById('f-price').value             = p.price||'';
+  document.getElementById('f-size').value              = p.size||'';
+  document.getElementById('f-rooms').value             = p.rooms||'';
+  document.getElementById('f-bathrooms').value         = p.bathrooms||'';
+  document.getElementById('f-parking').value           = p.parking!==undefined ? p.parking : '';
+  document.getElementById('f-pros').value              = p.pros||'';
+  document.getElementById('f-cons').value              = p.cons||'';
+  document.getElementById('f-notes').value             = p.notes||'';
+  document.getElementById('f-priority').value          = p.priority||'';
+  document.getElementById('f-visited').checked         = !!p.visited;
+  document.getElementById('f-photos').value            = (p.photos||[]).join('\n');
+  document.getElementById('modal').style.display       = 'block';
 }
 
-function closeModal() {
-  document.getElementById('modal').style.display = 'none';
-}
+function closeModal() { document.getElementById('modal').style.display = 'none'; }
 
 async function saveProperty() {
   const title = document.getElementById('f-title').value.trim();
@@ -512,15 +504,16 @@ async function saveProperty() {
     title,
     neighborhood : document.getElementById('f-neighborhood').value.trim(),
     url          : document.getElementById('f-url').value.trim(),
-    price        : parseFloat(document.getElementById('f-price').value) || 0,
-    size         : parseFloat(document.getElementById('f-size').value) || 0,
-    rooms        : parseInt(document.getElementById('f-rooms').value) || 0,
-    bathrooms    : parseInt(document.getElementById('f-bathrooms').value) || 0,
-    parking      : parseInt(document.getElementById('f-parking').value) || 0,
+    price        : parseFloat(document.getElementById('f-price').value)||0,
+    size         : parseFloat(document.getElementById('f-size').value)||0,
+    rooms        : parseInt(document.getElementById('f-rooms').value)||0,
+    bathrooms    : parseInt(document.getElementById('f-bathrooms').value)||0,
+    parking      : parseInt(document.getElementById('f-parking').value)||0,
     pros         : document.getElementById('f-pros').value.trim(),
     cons         : document.getElementById('f-cons').value.trim(),
     notes        : document.getElementById('f-notes').value.trim(),
     priority     : document.getElementById('f-priority').value,
+    visited      : document.getElementById('f-visited').checked,
     photos       : document.getElementById('f-photos').value.split('\n').map(s=>s.trim()).filter(Boolean)
   };
   if (editingId) {
@@ -530,16 +523,13 @@ async function saveProperty() {
     data.id = Date.now();
     props.push(data);
   }
-  closeModal();
-  render();
-  await saveData();
+  closeModal(); render(); await saveData();
 }
 
 async function deleteProperty(id) {
   if (!confirm('Remover este imóvel da lista?')) return;
   props = props.filter(p => p.id !== id);
-  render();
-  await saveData();
+  render(); await saveData();
 }
 
 async function changePriority(id, val) {
@@ -547,13 +537,16 @@ async function changePriority(id, val) {
   if (p) { p.priority = val; render(); await saveData(); }
 }
 
+async function toggleVisited(id) {
+  const p = props.find(x => x.id === id);
+  if (p) { p.visited = !p.visited; render(); await saveData(); }
+}
+
 function openLightbox(url) {
   document.getElementById('lb-img').src = url;
   document.getElementById('lightbox').style.display = 'flex';
 }
-function closeLightbox() {
-  document.getElementById('lightbox').style.display = 'none';
-}
+function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; }
 
 loadData();
 </script>
